@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scan Stregkode</title>
+</head>
+<body>
+    <h1>Scan Stregkode</h1>
+    <form method="POST">
+        <button type="submit">Scan Stregkode</button>
+    </form>
+
+    {% if error_msg %}
+    <p style="color: red;">{{ error_msg }}</p>
+    {% endif %}
+
+    {% if barcode %}
+    <p>Scannet stregkode: {{ barcode }}</p>
+    {% endif %}
+
+    {% if vare %}
+    <h2>Vare Detaljer:</h2>
+    <p>Produkt Navn: {{ vare[1] }}</p>
+    <p>Stregkode: {{ vare[2] }}</p>
+    <p>Antal: {{ vare[3] }}</p>
+    {% elif barcode %}
+    <p>Ingen vare fundet med denne stregkode. Vil du oprette en ny?</p>
+    <a href="{{ url_for('table_1', stregkode_nr=barcode) }}">Opret Ny Vare</a>
+    {% endif %}
+</body>
+</html>
+
+
+
+{% endblock %}

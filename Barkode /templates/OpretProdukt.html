@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+
+<form method="POST" action="{{ url_for('table_1') }}">
+    <input type="text" name="produkt_navn" placeholder="Produkt navn" required>
+    <input type="text" name="stregkode_nr" value="{{ stregkode_nr }}" readonly>
+    <input type="number" name="antal" placeholder="Antal" required>
+    <button type="submit">Opret Produkt</button>
+</form>
+
+
+{% endblock %}

@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block content %}
+<body>
+    <h1>Opdater Vare</h1>
+    <form method="POST" action="{{ url_for('Opdater') }}">
+        <label for="stregkode">Stregkode:</label>
+        <input type="text" id="stregkode" name="stregkode" value="{{ barcode }}" readonly>
+        
+        <label for="antal">Nyt antal:</label>
+        <input type="number" id="antal" name="antal" required>
+        
+        <input type="submit" value="Opdater">
+    </form>
+    {% if message %}
+    <p>{{ message }}</p>
+    {% endif %}
+    
+    {% if vare %}
+    <h2>Nuværende vare detaljer:</h2>
+    <p>Produkt Navn: {{ vare[1] }}</p>
+    <p>Nuværende Antal: {{ vare[3] }}</p>
+    {% endif %}
+</body>
+{% endblock %}
